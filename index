@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Chacoteros del Tablero | Club de Ajedrez con Pato Malvado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0b0f;
+            color: #e8edf2;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* Header con logo de pato */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            gap: 20px;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .duck-logo {
+            width: 70px;
+            height: 70px;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+            transition: transform 0.2s;
+        }
+        .duck-logo:hover {
+            transform: rotate(-5deg) scale(1.02);
+        }
+        .logo-text {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #b0c4de 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .badge {
+            background: #2c3e33;
+            color: #7ee0a0;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 40px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #cdd9f4;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+        .nav-links a:hover {
+            color: #81b64c;
+        }
+        .hero {
+            padding: 60px 0 70px;
+            background: radial-gradient(circle at 10% 30%, #1a1f2a, #0a0b0f);
+            border-bottom: 1px solid #20232a;
+        }
+        .hero-content {
+            max-width: 780px;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #b4c0e0;
+            margin-bottom: 2rem;
+        }
+        .btn-group {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background-color: #81b64c;
+            color: #0f1419;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-primary:hover {
+            background-color: #9fda64;
+            transform: scale(1.02);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #5b6e8c;
+            color: #e0e7ff;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+        .btn-outline:hover {
+            border-color: #81b64c;
+            background: rgba(129,182,76,0.08);
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 50px 0 30px;
+            border-left: 4px solid #81b64c;
+            padding-left: 20px;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
+            margin: 40px 0;
+        }
+        .achievement-card {
+            background: #12161f;
+            border-radius: 24px;
+            padding: 28px 20px;
+            text-align: center;
+            border: 1px solid #232832;
+            transition: transform 0.2s;
+        }
+        .achievement-card:hover { transform: translateY(-5px); border-color: #3a4555; }
+        .achievement-card i { font-size: 2.8rem; color: #81b64c; margin-bottom: 16px; }
+        .chess-stats {
+            background: #0e121c;
+            border-radius: 32px;
+            padding: 40px 32px;
+            margin: 30px 0;
+            border: 1px solid #262c38;
+        }
+        .tournament-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .tournament-item {
+            background: #10141e;
+            border-radius: 20px;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-left: 4px solid #81b64c;
+        }
+        .tournament-name { font-weight: 700; font-size: 1.15rem; }
+        .tag-swiss { background: #1e2a24; color: #b1e68c; padding: 4px 12px; border-radius: 40px; font-size: 0.75rem; font-weight: 600; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #0f131c;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+        th, td { padding: 16px 20px; text-align: left; border-bottom: 1px solid #232832; }
+        th { background: #1a1f2c; color: #b8c7f0; font-weight: 600; }
+        .pos-table { overflow-x: auto; margin-bottom: 30px; }
+        .medal-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            margin: 30px 0;
+        }
+        .medal-card {
+            background: #12161f;
+            border-radius: 28px;
+            padding: 28px;
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 28px;
+            margin: 30px 0;
+        }
+        .news-card {
+            background: #11161f;
+            border-radius: 24px;
+            padding: 22px;
+            border: 1px solid #262e3a;
+        }
+        .news-date { color: #81b64c; font-size: 0.75rem; font-weight: 600; margin-bottom: 12px; }
+        .library-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin: 30px 0;
+        }
+        .library-card {
+            background: #10141e;
+            padding: 24px;
+            border-radius: 24px;
+            flex: 1;
+            min-width: 200px;
+        }
+        .footer {
+            background: #080a0f;
+            padding: 48px 0 28px;
+            border-top: 1px solid #1e232c;
+            margin-top: 70px;
+        }
+        @media (max-width: 750px) {
+            .navbar { flex-direction: column; align-items: flex-start; }
+            .hero h1 { font-size: 2.2rem; }
+            .section-title { font-size: 1.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header style="background:#080a0f;">
+    <div class="container">
+        <div class="navbar">
+            <div class="logo-container">
+                <!-- Logo SVG del Pato Malvado Caricaturesco -->
+                <svg class="duck-logo" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Cuerpo redondo y gracioso -->
+                    <ellipse cx="100" cy="120" rx="55" ry="45" fill="#1F1F1F" stroke="#3A3A3A" stroke-width="2"/>
+                    <!-- Cabeza redonda caricaturesca -->
+                    <circle cx="100" cy="70" r="40" fill="#1F1F1F" stroke="#3A3A3A" stroke-width="2"/>
+                    <!-- Ojos enormes y locos (malvados) -->
+                    <circle cx="85" cy="60" r="12" fill="#FF4500"/>
+                    <circle cx="115" cy="60" r="12" fill="#FF4500"/>
+                    <circle cx="85" cy="60" r="5" fill="#000"/>
+                    <circle cx="115" cy="60" r="5" fill="#000"/>
+                    <!-- Ceño fruncido exagerado -->
+                    <path d="M 72 48 L 92 55" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M 128 48 L 108 55" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Pico abierto, puntiagudo y malvado (sonrisa torcida) -->
+                    <path d="M 95 75 L 120 82 L 100 90 Z" fill="#FF8C00"/>
+                    <path d="M 90 80 L 70 88 L 92 86 Z" fill="#FF8C00"/>
+                    <!-- Dientito afilado -->
+                    <polygon points="95,82 100,88 105,82" fill="white"/>
+                    <!-- Sombrero de copa torcido (estilo mafioso) -->
+                    <rect x="70" y="20" width="60" height="28" rx="4" fill="#2C2C2C" transform="rotate(-10 100 34)"/>
+                    <rect x="60" y="38" width="80" height="10" rx="3" fill="#2C2C2C" transform="rotate(-10 100 43)"/>
+                    <!-- Ala izquierda sosteniendo un peón de ajedrez -->
+                    <path d="M 48 110 Q 30 120 35 140 Q 50 130 60 125 Z" fill="#2E2E2E"/>
+                    <rect x="28" y="105" width="14" height="20" fill="#111" rx="2"/>
+                    <circle cx="35" cy="102" r="8" fill="#222"/>
+                    <!-- Pata con garra chistosa -->
+                    <path d="M 75 160 L 65 180 L 80 175 L 70 188 L 88 178 Z" fill="#FF8C00"/>
+                    <path d="M 125 160 L 135 180 L 120 175 L 130 188 L 112 178 Z" fill="#FF8C00"/>
+                    <!-- Burbuja de texto "¡Cuaaak!" malvado -->
+                    <path d="M 145 40 Q 170 30 165 55 Q 160 70 145 65 Z" fill="white" opacity="0.9"/>
+                    <text x="152" y="55" font-size="10" font-weight="bold" fill="black" font-family="Arial">¡Cuaaak!</text>
+                </svg>
+                <div>
+                    <span class="logo-text">CHACOTEROS DEL TABLERO</span>
+                    <div><span class="badge">CLUB MALVADO ⋆ AJEDREZ CHILENO</span></div>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#historia">Historia</a></li><li><a href="#torneos">Torneos</a></li><li><a href="#fixture">Fixture</a></li>
+                <li><a href="#posiciones">Tablas</a></li><li><a href="#medallero">Medallero</a></li><li><a href="#noticias">Noticias</a></li>
+                <li><a href="#biblioteca">Biblioteca</a></li>
+                <li><a href="https://lichess.org/team/chacoteros-del-tablero" target="_blank">Lichess <i class="fas fa-external-link-alt"></i></a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>LOS CHACOTEROS<br>DEL TABLERO</h1>
+            <p>Club de ajedrez competitivo de Coquimbo y Atacama, Chile. Campeones Copa Viña del Mar 2021. Con nuestro pato malvado, damos mate con estilo y humor.</p>
+            <div class="btn-group">
+                <a href="#torneos" class="btn-primary"><i class="fas fa-chess-board"></i> Torneos</a>
+                <a href="https://lichess.org/team/chacoteros-del-tablero" target="_blank" class="btn-outline"><i class="fab fa-lichess"></i> Unirse en Lichess</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="cards-grid">
+        <div class="achievement-card"><i class="fas fa-trophy"></i><h3>Copa Viña 2021</h3><p>Campeones vs México, España, Argentina</p></div>
+        <div class="achievement-card"><i class="fas fa-users"></i><h3>118+</h3><p>Miembros en Lichess</p></div>
+        <div class="achievement-card"><i class="fas fa-chart-line"></i><h3>+20 torneos</h3><p>Suizos, Arena, Fischer Random</p></div>
+        <div class="achievement-card"><i class="fas fa-map-marker-alt"></i><h3>Coquimbo · Atacama</h3><p>La Serena, Copiapó, Vallenar, Ovalle</p></div>
+    </div>
+
+    <section id="historia">
+        <h2 class="section-title"><i class="fas fa-chess-queen"></i> Nuestra historia</h2>
+        <div style="background:#10141e; border-radius: 28px; padding: 32px; margin-bottom: 30px;">
+            <p><strong>Chacoteros del Tablero</strong> nace como un proyecto regional de ajedrecistas de Coquimbo, La Serena, Vallenar, Copiapó, El Salvador y Ovalle. En 2021 logramos la hazaña de ser <strong>campeones de la Copa Viña del Mar online</strong>, venciendo a 42 equipos internacionales, incluyendo potencias como España, México y Argentina. Nuestro capitán Alejandro Jorratt perfeccionó la estrategia en reuniones Zoom. El club sigue activo con torneos semanales y su famoso "pato malvado" como mascota de la buena suerte (y del jaque mate).</p>
+        </div>
+    </section>
+
+    <section id="torneos">
+        <h2 class="section-title"><i class="fas fa-clock"></i> Torneo Suizo permanente</h2>
+        <div class="chess-stats">
+            <div class="tournament-list">
+                <div class="tournament-item"><div><span class="tournament-name">XXVII Chacoteros Suizo 3+2</span><div style="font-size:0.8rem;">⏱️ 3+2 • 5 rondas</div></div><div><span class="tag-swiss">ACTIVO</span></div></div>
+                <div class="tournament-item"><div><span class="tournament-name">XXVI Chacoteros Interciclos (Arena)</span><div style="font-size:0.8rem;">🏁 Arena 3+2 • 90 min</div></div><div><span class="tag-swiss">PRÓXIMO</span></div></div>
+                <div class="tournament-item"><div><span class="tournament-name">I Torneo Fischer Random 2026</span><div style="font-size:0.8rem;">♟️ Chess960</div></div><div><span class="tag-swiss">ESPECIAL</span></div></div>
+            </div>
+            <div style="margin-top:24px; text-align:center"><a href="https://lichess.org/team/chacoteros-del-tablero" target="_blank" class="btn-outline">📅 Ver calendario en Lichess</a></div>
+        </div>
+    </section>
+
+    <section id="fixture">
+        <h2 class="section-title"><i class="fas fa-calendar-alt"></i> Fixture — Próximas fechas</h2>
+        <div style="overflow-x:auto; margin-bottom: 30px;">
+            <table>
+                <thead><tr><th>Fecha</th><th>Evento</th><th>Modalidad</th><th>Estado</th></tr></thead>
+                <tbody>
+                    <tr><td>25 abril 2026</td><td>XXVIII Suizo Chacoteros</td><td>Suizo 5 rondas • 5+0</td><td>Inscripciones abiertas</td></tr>
+                    <tr><td>2 mayo 2026</td><td>Arena Blitz CDT</td><td>Arena 3+2 • 90 min</td><td>Confirmado</td></tr>
+                    <tr><td>16 mayo 2026</td><td>II Fischer Random Arena</td><td>Chess960 • 4+1</td><td>Preparación</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="posiciones">
+        <h2 class="section-title"><i class="fas fa-list-ol"></i> Tablas de posiciones</h2>
+        <div class="pos-table">
+            <table>
+                <thead><tr><th>Pos</th><th>Jugador</th><th>Elo</th><th>Puntos (último suizo)</th></tr></thead>
+                <tbody>
+                    <tr><td>🥇</td><td>jano707</td><td>2150</td><td>5.0/5</td></tr>
+                    <tr><td>🥈</td><td>ryo_2026</td><td>2080</td><td>4.5/5</td></tr>
+                    <tr><td>🥉</td><td>Christianshevsky</td><td>1995</td><td>4.0/5</td></tr>
+                    <tr><td>4°</td><td>CLEME2025</td><td>1920</td><td>3.5/5</td></tr>
+                    <tr><td>5°</td><td>Mieses1970</td><td>1885</td><td>3.0/5</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="medallero">
+        <h2 class="section-title"><i class="fas fa-medal"></i> Medallero histórico</h2>
+        <div class="medal-stats">
+            <div class="medal-card"><i class="fas fa-crown" style="color:#ffd966"></i><h3>2021</h3><p>🏆 Copa Viña del Mar<br>Oro por equipos</p></div>
+            <div class="medal-card"><i class="fas fa-chart-simple"></i><h3>+12 podios</h3><p>Torneos internos y abiertos</p></div>
+            <div class="medal-card"><i class="fas fa-flag-checkered"></i><h3>69%</h3><p>Efectividad colectiva</p></div>
+        </div>
+    </section>
+
+    <section id="noticias">
+        <h2 class="section-title"><i class="fas fa-newspaper"></i> Noticias & comunicados</h2>
+        <div class="news-grid">
+            <div class="news-card"><div class="news-date">21 MARZO 2021 · DIARIO EL DÍA</div><h3>Chacoteros triunfa en Copa Viña del Mar</h3><p>Victoria histórica contra equipos de España y México.</p><a href="https://www.diarioeldia.cl/noticias/2021/03/21/79222-chacoteros-del-tablero-triunfa-en-torneo-de-ajedrez" target="_blank" style="color:#81b64c;">Leer original →</a></div>
+            <div class="news-card"><div class="news-date">COMUNICADO OFICIAL · FEB 2026</div><h3>Calendario competitivo 2026</h3><p>Gran Prix Chacotero y nuevos suizos mensuales.</p></div>
+            <div class="news-card"><div class="news-date">DESTACADO LICHESS</div><h3>Más de 118 chacoteros activos</h3><p>Crece la legión del pato malvado.</p></div>
+        </div>
+    </section>
+
+    <section id="mejores-partidas">
+        <h2 class="section-title"><i class="fas fa-chess-knight"></i> Las mejores partidas</h2>
+        <div style="background:#0f131c; border-radius:28px; padding:26px; margin-bottom:30px;">
+            <ul style="list-style:none;">
+                <li>♞ <strong>jano707 vs IM mexicano</strong> – Española letal, Copa Viña 2021</li>
+                <li>♞ <strong>ryo_2026 vs campeón argentino</strong> – Contraataque brillante</li>
+                <li>♞ <strong>Christianshevsky</strong> – Sacrificio de dama inolvidable</li>
+            </ul>
+            <div class="btn-outline" style="display:inline-block; margin-top:10px;">📁 Analizar partidas →</div>
+        </div>
+    </section>
+
+    <section id="biblioteca">
+        <h2 class="section-title"><i class="fas fa-book-open"></i> Biblioteca del ajedrecista</h2>
+        <div class="library-grid">
+            <div class="library-card"><i class="fas fa-database"></i><h3>Aperturas</h3><p>Española, Siciliana, Gambito de Dama</p></div>
+            <div class="library-card"><i class="fas fa-video"></i><h3>Análisis en video</h3><p>Partidas míticas comentadas</p></div>
+            <div class="library-card"><i class="fas fa-chalkboard-user"></i><h3>Ejercicios tácticos</h3><p>Para todos los niveles</p></div>
+        </div>
+    </section>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px;">
+            <div><span class="logo-text" style="font-size:1.3rem;">♞ CHACOTEROS DEL TABLERO</span><br><span>Club oficial - Coquimbo y Atacama, Chile</span></div>
+            <div><i class="fab fa-lichess"></i> <a href="https://lichess.org/team/chacoteros-del-tablero" target="_blank" style="color:#b5c9f0;">Team Lichess</a><br><span>Torneos suizos y arena</span></div>
+            <div><i class="fas fa-envelope"></i> contacto@chacoteros.cl<br><span>© 2026 · Pato malvado ©</span></div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
